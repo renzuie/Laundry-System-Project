@@ -1,0 +1,670 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LABADA LINK · Laundry POS & Tracking System</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400..800;1,9..40,400..800&family=JetBrains+Mono:wght@400;600;700&family=Manrope:wght@500;700;800&display=swap" rel="stylesheet">
+<!-- QRCode generator -->
+<script src="vendor/qrcode.min.js"></script>
+<script src="vendor/html2canvas.min.js"></script>
+<link rel="stylesheet" href="app.css">
+<link rel="stylesheet" href="screens.css">
+
+</head>
+<body class="easy">
+
+<section id="screen-splash" class="screen-layer">
+  <div class="splash-bubbles" aria-hidden="true">
+    <i style="--x:4%;--s:70px;--d:11s;--dl:-2s;--y:70%"></i>
+    <i style="--x:12%;--s:34px;--d:8s;--dl:-6s;--y:40%"></i>
+    <i style="--x:20%;--s:120px;--d:15s;--dl:-9s;--y:55%"></i>
+    <i style="--x:29%;--s:46px;--d:9s;--dl:-1s;--y:80%"></i>
+    <i style="--x:37%;--s:90px;--d:13s;--dl:-5s;--y:30%"></i>
+    <i style="--x:45%;--s:28px;--d:7s;--dl:-3s;--y:65%"></i>
+    <i style="--x:53%;--s:64px;--d:12s;--dl:-10s;--y:20%"></i>
+    <i style="--x:61%;--s:140px;--d:17s;--dl:-7s;--y:75%"></i>
+    <i style="--x:69%;--s:40px;--d:8.5s;--dl:-4s;--y:45%"></i>
+    <i style="--x:77%;--s:80px;--d:12s;--dl:-8s;--y:60%"></i>
+    <i style="--x:84%;--s:30px;--d:7.5s;--dl:-2.5s;--y:25%"></i>
+    <i style="--x:90%;--s:104px;--d:14s;--dl:-11s;--y:85%"></i>
+    <i style="--x:95%;--s:52px;--d:10s;--dl:-6.5s;--y:35%"></i>
+  </div>
+  <div class="splash-bubbles" aria-hidden="true">
+    <i style="--x:4%;--s:70px;--d:11s;--dl:-2s;--y:70%"></i>
+    <i style="--x:12%;--s:34px;--d:8s;--dl:-6s;--y:40%"></i>
+    <i style="--x:20%;--s:120px;--d:15s;--dl:-9s;--y:55%"></i>
+    <i style="--x:29%;--s:46px;--d:9s;--dl:-1s;--y:80%"></i>
+    <i style="--x:37%;--s:90px;--d:13s;--dl:-5s;--y:30%"></i>
+    <i style="--x:45%;--s:28px;--d:7s;--dl:-3s;--y:65%"></i>
+    <i style="--x:53%;--s:64px;--d:12s;--dl:-10s;--y:20%"></i>
+    <i style="--x:61%;--s:140px;--d:17s;--dl:-7s;--y:75%"></i>
+    <i style="--x:69%;--s:40px;--d:8.5s;--dl:-4s;--y:45%"></i>
+    <i style="--x:77%;--s:80px;--d:12s;--dl:-8s;--y:60%"></i>
+    <i style="--x:84%;--s:30px;--d:7.5s;--dl:-2.5s;--y:25%"></i>
+    <i style="--x:90%;--s:104px;--d:14s;--dl:-11s;--y:85%"></i>
+    <i style="--x:95%;--s:52px;--d:10s;--dl:-6.5s;--y:35%"></i>
+  </div>
+  <div class="splash-box">
+    <div class="splash-logo">
+      <!-- REPLACE 'logo.png' WITH YOUR IMAGE PATH OR URL HERE -->
+      <img src="logo.png" alt="Labada Link Logo" class="brand-img-src" onerror="this.onerror=null; this.parentElement.classList.add('img-fallback');">
+    </div>
+    <button type="button" class="btn-get-started" id="btn-get-started"><span>Get Started</span></button>
+  </div>
+</section>
+
+<section id="screen-login" class="screen-layer hidden">
+  <div class="splash-bubbles" aria-hidden="true">
+    <i style="--x:4%;--s:70px;--d:11s;--dl:-2s;--y:70%"></i>
+    <i style="--x:12%;--s:34px;--d:8s;--dl:-6s;--y:40%"></i>
+    <i style="--x:20%;--s:120px;--d:15s;--dl:-9s;--y:55%"></i>
+    <i style="--x:29%;--s:46px;--d:9s;--dl:-1s;--y:80%"></i>
+    <i style="--x:37%;--s:90px;--d:13s;--dl:-5s;--y:30%"></i>
+    <i style="--x:45%;--s:28px;--d:7s;--dl:-3s;--y:65%"></i>
+    <i style="--x:53%;--s:64px;--d:12s;--dl:-10s;--y:20%"></i>
+    <i style="--x:61%;--s:140px;--d:17s;--dl:-7s;--y:75%"></i>
+    <i style="--x:69%;--s:40px;--d:8.5s;--dl:-4s;--y:45%"></i>
+    <i style="--x:77%;--s:80px;--d:12s;--dl:-8s;--y:60%"></i>
+    <i style="--x:84%;--s:30px;--d:7.5s;--dl:-2.5s;--y:25%"></i>
+    <i style="--x:90%;--s:104px;--d:14s;--dl:-11s;--y:85%"></i>
+    <i style="--x:95%;--s:52px;--d:10s;--dl:-6.5s;--y:35%"></i>
+  </div>
+
+  <div class="login-wrap">
+    <h2 class="login-title">Sign-in</h2>
+
+    <div class="login-card">
+      <div class="login-col">
+        <form id="login-form">
+          <div class="form-field">
+            <label for="login-user">Username:</label>
+            <div class="input-wrap">
+              <svg class="in-icon" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4.5"/><path d="M3.5 21c0-4.7 3.8-7.5 8.5-7.5s8.5 2.8 8.5 7.5z"/></svg>
+              <input type="text" id="login-user" placeholder="Enter username" autocomplete="off" required>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="login-pass">Password:</label>
+            <div class="input-wrap">
+              <svg class="in-icon" viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3" fill="none" stroke="currentColor" stroke-width="2"/></svg>
+              <input type="password" id="login-pass" placeholder="Enter password" autocomplete="new-password" required>
+              <button type="button" class="eye-btn" id="login-eye" aria-pressed="false" aria-label="Show password"><svg viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z"/><circle cx="12" cy="12" r="3"/><path class="slash" d="M4 4l16 16"/></svg></button>
+            </div>
+          </div>
+          <button type="submit" class="btn-login">Login</button>
+        </form>
+        <div class="login-status" id="login-status-msg"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<header>
+  <div class="brand-wrap">
+    <div class="brand-logo-icon">
+      <!-- REPLACE 'logo.png' WITH YOUR IMAGE PATH OR URL HERE -->
+      <img src="logo.png" alt="Labada Link" class="brand-img-src" onerror="this.onerror=null; this.parentElement.classList.add('img-fallback');">
+    </div>
+    <span>
+      <span style="color:#2ea3f8;">LABADA</span>
+      <span class="brand-link-symbol">
+        <svg viewBox="0 0 24 24" style="width:20px;height:20px;stroke:#2ea3f8;fill:none;stroke-width:2.5;stroke-linecap:round;">
+          <rect x="2" y="8" width="11" height="8" rx="4"/>
+          <rect x="11" y="8" width="11" height="8" rx="4"/>
+        </svg>
+      </span>
+      <span style="color:#1877c9;">LINK</span>
+    </span>
+  </div>
+
+    <nav class="header-nav">
+    <button type="button" class="nav-tab-btn active" data-tab="services">
+      <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+      <span>SERVICES</span>
+    </button>
+    <button type="button" class="nav-tab-btn" data-tab="orders">
+      <svg viewBox="0 0 24 24"><path d="M9 6h12M9 12h12M9 18h12M4 6h.01M4 12h.01M4 18h.01"/></svg>
+      <span>ORDERS</span>
+    </button>
+    <button type="button" class="nav-tab-btn" data-tab="completed">
+      <svg viewBox="0 0 24 24"><path d="m4 12 5 5L20 6"/></svg>
+      <span>COMPLETED</span>
+    </button>
+    <button type="button" class="nav-tab-btn" data-tab="deleted">
+      <svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg>
+      <span>DELETED</span>
+    </button>
+
+    <!-- Pop-up button when customer adds to cart (PDF Page 5) -->
+    <button type="button" class="btn-current-order" id="btn-current-order" style="display:none;">
+      <span class="order-badge-count" id="cart-badge-count">0</span>
+      <span>CURRENT ORDER</span>
+    </button>
+
+    <button type="button" class="btn-logout" id="btn-logout" title="Sign out to splash">
+      <svg viewBox="0 0 24 24"><path d="M15 4h4v16h-4M10 8l-4 4 4 4M6 12h10"/></svg>
+      <span>LOG OUT</span>
+    </button>
+  </nav>
+</header>
+
+<div class="sync-dot" id="sync-dot">Synced</div>
+<button type="button" class="owner-fab" data-tab="staff" id="nav-staff" title="Owner / manager: staff accounts and delete log" aria-label="Owner / manager">
+  <svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="10" rx="2.5"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg>
+</button>
+
+
+<main>
+  <section id="view-services" class="view-section active">
+    <div class="section-head-bar">
+      <h2>SERVICES</h2>
+      <button type="button" class="btn-edit-services" id="btn-edit-services" title="Edit services and prices">
+        <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.1 2.1 0 0 1 3 3L7 19l-4 1 1-4z"/></svg>
+        <span>EDIT</span>
+      </button>
+    </div>
+    <div class="services-grid" id="services-grid-container">
+      <!-- Dynamic service cards render here -->
+    </div>
+  </section>
+
+  <section id="view-orders" class="view-section">
+    <div class="section-head-bar">
+      <h2>ORDERS</h2>
+      <button type="button" class="refresh-btn" id="btn-orders-refresh" title="Refresh (clear the search, go to page 1, check for changes from other devices)" aria-label="Refresh">
+        <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+      </button>
+    </div>
+    <div class="data-table-card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>NO.</th>
+            <th>NAME</th>
+            <th>ORDER NO.</th>
+            <th>DATE &amp; TIME</th>
+            <th>LAUNDRY TYPE</th>
+            <th>SUBTOTAL</th>
+            <th>PAYMENT</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="orders-table-body">
+          <!-- Active orders render here -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-completed" class="view-section">
+    <div class="section-head-bar">
+      <div>
+        <h2>COMPLETED</h2>
+      </div>
+
+    </div>
+    <div class="completed-tools">
+      <label class="range-label">Show:
+        <select id="completed-range" aria-label="Filter by days">
+          <option value="all">All</option>
+          <option value="1d">Last 1 day</option>
+          <option value="7d">Last 7 days</option>
+          <option value="1m">Last 1 month</option>
+          <option value="1y">Last 1 year</option>
+        </select>
+      </label>
+      <button type="button" class="refresh-btn" id="btn-completed-refresh" title="Refresh (show all, clear ticks and search)" aria-label="Refresh">
+        <svg viewBox="0 0 24 24"><path d="M20 11a8 8 0 1 0-2.3 5.7"/><path d="M20 4v7h-7"/></svg>
+      </button>
+      <span class="sel-info" id="completed-sel-info"></span>
+      <span class="tools-spacer"></span>
+      <button type="button" class="tool-btn" id="btn-completed-csv">EXPORT CSV</button>
+      <button type="button" class="tool-btn" id="btn-completed-print">PRINT</button>
+      <button type="button" class="tool-btn danger" id="btn-completed-delete">DELETE</button>
+    </div>
+    <div class="data-table-card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th><label class="row-check"><input type="checkbox" id="completed-sel-all" aria-label="Select all"><span>NO.</span></label></th>
+            <th>NAME</th>
+            <th>ORDER NO.</th>
+            <th>DATE &amp; TIME</th>
+            <th>LAUNDRY TYPE</th>
+            <th>SUBTOTAL</th>
+            <th>PAYMENT</th>
+            <th>STATUS</th>
+            <th>ACTIONS</th>
+          </tr>
+        </thead>
+        <tbody id="completed-table-body">
+          <!-- Completed orders render here -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="view-deleted" class="view-section">
+    <div class="section-head-bar">
+      <div>
+        <h2>DELETED</h2>
+      </div>
+    </div>
+    <div class="completed-tools">
+      <span class="sel-info" id="deleted-sel-info"></span>
+      <span class="tools-spacer"></span>
+      <button type="button" class="tool-btn danger" id="btn-deleted-purge">DELETE FOREVER</button>
+    </div>
+    <div class="data-table-card">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th><label class="row-check"><input type="checkbox" id="deleted-sel-all" aria-label="Select all"><span>NO.</span></label></th>
+            <th>NAME</th>
+            <th>ORDER NO.</th>
+            <th>DATE &amp; TIME</th>
+            <th>LAUNDRY TYPE</th>
+            <th>SUBTOTAL</th>
+            <th>PAYMENT</th>
+            <th>STATUS</th>
+          </tr>
+        </thead>
+        <tbody id="deleted-table-body">
+          <!-- Deleted orders render here -->
+        </tbody>
+      </table>
+    </div>
+  </section>
+  <section id="view-staff" class="view-section">
+    <div class="section-head-bar">
+      <div>
+        <h2>STAFF</h2>
+      </div>
+    </div>
+    <div class="staff-msg" id="staff-msg"></div>
+    <form id="staff-form" class="completed-tools staff-form" autocomplete="off">
+      <input type="text" id="staff-name" placeholder="Staff name" aria-label="Staff name" required>
+      <input type="password" id="staff-pin" placeholder="PIN (4 digits)" inputmode="numeric" maxlength="4" aria-label="PIN" autocomplete="new-password">
+      <span class="tools-spacer"></span>
+      <button type="button" class="tool-btn" id="btn-staff-cancel" style="display:none;">CANCEL</button>
+      <button type="submit" class="tool-btn" id="btn-staff-save">ADD STAFF</button>
+      <button type="button" class="tool-btn" id="btn-owner-pin">CHANGE OWNER PIN</button>
+      <button type="button" class="tool-btn danger" id="btn-owner-lock">LOCK</button>
+    </form>
+    <div class="data-table-card">
+      <table class="data-table">
+        <thead>
+          <tr><th>NAME</th><th>PIN</th><th>ADDED</th><th>ACTIONS</th></tr>
+        </thead>
+        <tbody id="staff-table-body"></tbody>
+      </table>
+    </div>
+    <h3 class="staff-sub">Delete log</h3>
+    <div class="data-table-card">
+      <table class="data-table">
+        <thead>
+          <tr><th>DATE &amp; TIME</th><th>DELETED BY</th><th>ORDERS</th><th>TOTAL</th></tr>
+        </thead>
+        <tbody id="log-table-body"></tbody>
+      </table>
+    </div>
+    <h3 class="staff-sub">Price change log <small style="font-weight:600;color:var(--muted)">(this device)</small></h3>
+    <div class="data-table-card">
+      <table class="data-table">
+        <thead>
+          <tr><th>DATE &amp; TIME</th><th>CHANGED BY</th><th>WHAT CHANGED</th></tr>
+        </thead>
+        <tbody id="price-log-body"></tbody>
+      </table>
+    </div>
+  </section>
+</main>
+
+<div id="modal-type" class="modal-overlay hidden">
+  <div class="type-screen">
+    <div class="type-head">
+      <button type="button" class="type-back" id="btn-type-back" aria-label="Back to services">
+        <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+      </button>
+      <div>
+        <h3 id="type-service-name">Service</h3>
+      </div>
+    </div>
+    <div class="type-grid" id="type-options"></div>
+  </div>
+</div>
+
+<div id="modal-service" class="modal-overlay hidden">
+  <div class="modal-window">
+    <button type="button" class="modal-close-btn" data-close-modal="service">✕</button>
+    <button type="button" class="modal-back-btn print-hide-btn" id="btn-service-back" aria-label="Back to laundry type">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+
+    <div class="service-modal-header">
+      <h3 id="modal-service-name">Service Name</h3>
+      <div id="modal-cat-box"></div>
+      <p id="modal-service-desc"></p>
+    </div>
+
+    <!-- 1 · Customer -->
+    <div class="sec">
+      <label class="sec-title" for="modal-cust-name">CUSTOMER NAME<span class="sec-opt">optional</span></label>
+      <input type="text" id="modal-cust-name" class="sec-input" placeholder="" autocomplete="off">
+    </div>
+
+    <!-- Fold only: staff-entered fee (not used now, kept hidden) -->
+    <div id="modal-fee-box" style="display:none;">
+      <input type="number" id="modal-fee-input" class="kg-input-box" step="1" min="20" max="30" value="20">
+    </div>
+
+    <!-- 2 · Weight / pieces -->
+    <div class="sec" id="modal-weight-box">
+      <label class="sec-title">WEIGHT (KG)</label>
+      <div class="dial-kg-wrap">
+        <button type="button" class="dial-btn" id="dial-minus" aria-label="Less">−</button>
+        <input type="number" id="dial-weight-input" class="kg-input-box" step="0.5" min="0.5" max="60" value="7.0">
+        <button type="button" class="dial-btn" id="dial-plus" aria-label="More">+</button>
+      </div>
+      <small id="modal-cap-hint"></small>
+    </div>
+
+    <!-- 3 · Add-ons (wash services only) -->
+    <div class="sec" id="modal-addons-box">
+      <label class="sec-title">ADD-ONS <span class="sec-opt">optional</span></label>
+      <div class="addons-list" id="modal-addons-list">
+        <!-- Add-on rows render here -->
+      </div>
+    </div>
+
+    <!-- Live calculation -->
+    <div class="calc-summary-box">
+      <div class="calc-summary-row">
+        <span>Loads</span>
+        <b id="summary-loads">1 Load</b>
+      </div>
+      <div class="calc-summary-row">
+        <span>Service fee</span>
+        <span id="summary-service-fee">₱0.00</span>
+      </div>
+      <div class="calc-summary-row">
+        <span>Add-ons</span>
+        <span id="summary-addons-fee">₱0.00</span>
+      </div>
+      <div class="calc-summary-row total-bold">
+        <span>SUBTOTAL</span>
+        <span id="summary-total-calc">₱0.00</span>
+      </div>
+    </div>
+
+    <div class="modal-actions-row">
+      <button type="button" class="btn-modal-addmore" id="btn-modal-addmore">ADD ANOTHER SERVICE</button>
+      <button type="button" class="btn-modal-placeorder" id="btn-modal-placeorder">PLACE ORDER</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-payment" class="modal-overlay hidden">
+  <div class="modal-window" style="text-align:center;">
+    <button type="button" class="modal-close-btn" data-close-modal="payment">✕</button>
+    <button type="button" class="modal-back-btn" id="btn-payment-back" aria-label="Back to services">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <h3 style="font-family:'Manrope',sans-serif;font-size:24px;margin:10px 0 6px;">ORDER CHECKOUT</h3>
+    
+
+    <div style="background:#f1f7fd;border:1.5px solid var(--border);border-radius:16px;padding:22px;margin-bottom:28px;">
+      <span style="font-size:12px;font-weight:800;letter-spacing:1px;color:var(--muted);display:block;margin-bottom:4px;">SUBTOTAL</span>
+      <b style="font-family:'Manrope',sans-serif;font-size:36px;color:var(--primary-dark);" id="checkout-subtotal-display">₱0.00</b>
+      <div id="checkout-order-summary-lines" style="font-size:13px;color:var(--muted);margin-top:8px;"></div>
+    </div>
+
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:14px;">
+      <button type="button" class="nav-tab-btn" id="btn-pay-on-claim" style="justify-content:center;padding:16px;font-size:16px;font-weight:800;">PAY ON CLAIM</button>
+      <button type="button" class="btn-modal-placeorder" id="btn-pay-now" style="justify-content:center;padding:16px;font-size:16px;font-weight:800;">PAY NOW</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-cust-receipt" class="modal-overlay hidden">
+  <div class="modal-window">
+    <button type="button" class="modal-close-btn" data-close-modal="cust-receipt">✕</button>
+    <button type="button" class="modal-back-btn print-hide-btn" id="btn-receipt-back" aria-label="Back to checkout">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <button type="button" class="modal-back-btn print-hide-btn" id="btn-receipt-next" aria-label="Next: bag tags" title="Next: bag tags">
+      <svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </button>
+    <div class="receipt-paper" id="customer-receipt-paper">
+      <div style="width:58px;height:58px;margin:0 auto 4px;" class="receipt-logo-wrap">
+        <!-- REPLACE 'logo.png' WITH YOUR IMAGE PATH OR URL HERE -->
+        <img src="logo.png" alt="Logo" class="brand-img-src" style="width:100%;height:100%;object-fit:contain;display:block;" onerror="this.onerror=null; this.parentElement.classList.add('img-fallback');">
+      </div>
+      <b style="font-size:18px;letter-spacing:1px;display:block;">LABADA-LINK</b>
+      <div style="font-size:11px;color:#333;margin:4px 0 8px;">
+        DATE: <span id="cr-date">-</span> &nbsp;|&nbsp; TIME: <span id="cr-time">-</span>
+      </div>
+      <div style="font-size:11px;font-weight:700;">CUSTOMER: <span id="cr-cust-name">-</span></div>
+      <div class="receipt-claim-num" id="cr-claim-no">#1001</div>
+
+      <div class="receipt-items-table" id="cr-items-list">
+        <!-- Item lines -->
+      </div>
+
+      <div style="display:flex;justify-content:space-between;font-weight:800;font-size:15px;margin:8px 0 4px;">
+        <span>SUBTOTAL:</span>
+        <span id="cr-subtotal">₱0.00</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:13px;margin-bottom:10px;">
+        <span style="font-weight:800;">TOTAL LOADS:</span>
+        <span id="cr-loads" style="font-weight:800;">1</span>
+      </div>
+      <div style="font-size:12px;font-weight:700;" id="cr-pay-status">[ PAID ]</div>
+
+      <p style="font-size:11px;margin:12px 0 4px;">Scan the QR code to check your laundry status.</p>
+      <div class="receipt-qr-center" id="cr-qr-code"></div>
+    </div>
+
+    <button type="button" class="btn-modal-placeorder print-hide-btn" id="btn-print-cust-receipt" style="width:100%;margin-top:16px;">
+      PRINT CUSTOMER RECEIPT
+    </button>
+  </div>
+</div>
+
+<div id="modal-emp-receipt" class="modal-overlay hidden">
+  <div class="modal-window" style="width:min(720px, 96vw);">
+    <button type="button" class="modal-close-btn" data-close-modal="emp-receipt">✕</button>
+    <button type="button" class="modal-back-btn print-hide-btn" id="btn-emp-back" aria-label="Back to customer receipt">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <div style="text-align:center;margin-bottom:12px;">
+      <h3 style="margin:0;font-family:'Manrope',sans-serif;">PRINT EMPLOYEE RECEIPTS</h3>
+      <small style="color:var(--muted);">Same QR code on each bag tag · Max 2 visible per page</small>
+    </div>
+
+    <!-- 2 receipts per page carousel -->
+    <div class="slips-carousel-container">
+      <div class="slips-viewport" id="employee-slips-container">
+        <!-- Dynamic load slips rendered here -->
+      </div>
+    </div>
+
+    <div class="carousel-nav-bar" id="carousel-nav-bar" style="display:none;">
+      <button type="button" class="carousel-btn" id="slip-prev-btn">← Previous</button>
+      <span style="font-size:13px;font-weight:700;" id="slip-page-indicator">Slips 1–2 of 3</span>
+      <button type="button" class="carousel-btn" id="slip-next-btn">Next →</button>
+    </div>
+
+    <button type="button" class="btn-modal-placeorder print-hide-btn" id="btn-print-emp-receipt" style="width:100%;margin-top:16px;">
+      PRINT EMPLOYEE RECEIPT
+    </button>
+  </div>
+</div>
+
+<div id="modal-confirm-delete" class="modal-overlay hidden">
+  <div class="modal-window" style="max-width:440px;text-align:center;padding:40px 26px 28px;">
+    <button type="button" class="modal-back-btn" id="btn-confirm-delete-back" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <h3 style="font-family:'Manrope',sans-serif;font-size:22px;margin:8px 0 10px;color:var(--danger);">Delete this order?</h3>
+    <p id="confirm-delete-detail" style="color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 24px;white-space:pre-line;"></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <button type="button" class="btn-modal-addmore" id="btn-confirm-delete-no">NO, KEEP IT</button>
+      <button type="button" class="btn-modal-placeorder" id="btn-confirm-delete-yes" style="background:#e24b3c;">YES, DELETE</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-confirm-status" class="modal-overlay hidden">
+  <div class="modal-window" style="max-width:440px;text-align:center;padding:40px 26px 28px;">
+    <button type="button" class="modal-back-btn" id="btn-confirm-status-back" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <h3 id="confirm-status-title" style="font-family:'Manrope',sans-serif;font-size:22px;margin:8px 0 10px;">Change the status?</h3>
+    <p id="confirm-status-detail" style="color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 24px;white-space:pre-line;"></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <button type="button" class="btn-modal-addmore" id="btn-confirm-status-no">NO, CANCEL</button>
+      <button type="button" class="btn-modal-placeorder" id="btn-confirm-status-yes">YES, CHANGE</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-scan" class="modal-overlay hidden">
+  <div class="modal-window" style="width:min(460px,96vw);text-align:center;">
+    <button type="button" class="modal-close-btn" data-close-modal="scan">✕</button>
+    <div style="font-size:12px;font-weight:800;letter-spacing:2px;color:var(--muted);">QR SCANNED</div>
+    <div id="scan-title" style="font-family:'JetBrains Mono',monospace;font-weight:700;font-size:34px;margin:6px 0 14px;color:var(--ink);">-</div>
+    <div id="scan-body" style="text-align:left;"></div>
+    <div id="scan-actions" style="display:grid;gap:10px;margin-top:18px;"></div>
+  </div>
+</div>
+
+<div id="modal-confirm-pay" class="modal-overlay hidden">
+  <div class="modal-window" style="max-width:440px;text-align:center;padding:40px 26px 28px;">
+    <button type="button" class="modal-back-btn" id="btn-confirm-pay-back" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <h3 id="confirm-pay-title" style="font-family:'Manrope',sans-serif;font-size:22px;margin:8px 0 10px;">Did the customer really pay?</h3>
+    <p id="confirm-pay-detail" style="color:var(--muted);font-size:15px;margin:0 0 24px;"></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <button type="button" class="btn-modal-addmore" id="btn-confirm-pay-no">NO, NOT YET</button>
+      <button type="button" class="btn-modal-placeorder" id="btn-confirm-pay-yes">YES, PAID</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-confirm-logout" class="modal-overlay hidden">
+  <div class="modal-window" style="max-width:440px;text-align:center;padding:40px 26px 28px;">
+    <button type="button" class="modal-back-btn" id="btn-confirm-logout-back" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <h3 style="font-family:'Manrope',sans-serif;font-size:22px;margin:8px 0 10px;">Are you sure you want to log out?</h3>
+    <p id="confirm-logout-detail" style="color:var(--muted);font-size:15px;margin:0 0 24px;"></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <button type="button" class="btn-modal-addmore" id="btn-confirm-logout-no">NO, STAY</button>
+      <button type="button" class="btn-modal-placeorder" id="btn-confirm-logout-yes">YES, LOG OUT</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-cancel-confirm" class="modal-overlay hidden">
+  <div class="modal-window" style="max-width:420px;text-align:center;padding:32px 24px;">
+    <h3 style="font-family:'Manrope',sans-serif;font-size:20px;margin:0 0 14px;color:var(--danger);">
+      ARE YOU SURE YOU WANT TO CANCEL YOUR ORDER?
+    </h3>
+    <p style="color:var(--muted);font-size:14px;margin-bottom:24px;">
+      Canceling will discard currently pending items in your cart.
+    </p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <button type="button" class="btn-del-action" id="btn-confirm-cancel-order" style="padding:14px;font-size:14px;">CANCEL ORDER</button>
+      <button type="button" class="btn-modal-placeorder" id="btn-keep-order" style="padding:14px;font-size:14px;">KEEP ORDER</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-confirm-bulk-delete" class="modal-overlay hidden">
+  <div class="modal-window" style="max-width:440px;text-align:center;padding:40px 26px 28px;">
+    <button type="button" class="modal-back-btn" id="btn-bulk-delete-back" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <h3 id="bulk-delete-title" style="font-family:'Manrope',sans-serif;font-size:22px;margin:8px 0 10px;color:var(--danger);">Delete selected orders?</h3>
+    <p id="bulk-delete-detail" style="color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 24px;white-space:pre-line;"></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <button type="button" class="btn-modal-addmore" id="btn-bulk-delete-no">NO, KEEP THEM</button>
+      <button type="button" class="btn-modal-placeorder" id="btn-bulk-delete-yes" style="background:#e24b3c;">YES, DELETE</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-yesno" class="modal-overlay hidden">
+  <div class="modal-window" style="max-width:440px;text-align:center;padding:40px 26px 28px;">
+    <button type="button" class="modal-back-btn" id="btn-yesno-back" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <h3 id="yesno-title" style="font-family:'Manrope',sans-serif;font-size:22px;margin:8px 0 10px;color:var(--danger);"></h3>
+    <p id="yesno-detail" style="color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 24px;white-space:pre-line;"></p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <button type="button" class="btn-modal-addmore" id="btn-yesno-no">NO, KEEP IT</button>
+      <button type="button" class="btn-modal-placeorder" id="btn-yesno-yes" style="background:#e24b3c;">YES, REMOVE</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-pin" class="modal-overlay hidden">
+  <div class="modal-window" style="max-width:440px;text-align:center;padding:40px 26px 28px;">
+    <button type="button" class="modal-back-btn" id="btn-pin-back" aria-label="Back">
+      <svg viewBox="0 0 24 24"><path d="M19 12H5M11 6l-6 6 6 6"/></svg>
+    </button>
+    <h3 id="pin-title" style="font-family:'Manrope',sans-serif;font-size:22px;margin:8px 0 10px;color:var(--primary-dark);">Enter PIN</h3>
+    <p id="pin-detail" style="color:var(--muted);font-size:15px;line-height:1.6;margin:0 0 16px;white-space:pre-line;"></p>
+    <div id="pin-label" style="font-weight:800;color:var(--primary-dark);margin-bottom:8px;"></div>
+    <div id="pin-dots" class="pin-dots" aria-live="polite"></div>
+    <div id="pin-error" class="pin-error"></div>
+    <div class="pin-pad">
+      <button type="button" data-pin-key="1">1</button><button type="button" data-pin-key="2">2</button><button type="button" data-pin-key="3">3</button>
+      <button type="button" data-pin-key="4">4</button><button type="button" data-pin-key="5">5</button><button type="button" data-pin-key="6">6</button>
+      <button type="button" data-pin-key="7">7</button><button type="button" data-pin-key="8">8</button><button type="button" data-pin-key="9">9</button>
+      <button type="button" data-pin-key="C" aria-label="Clear">C</button><button type="button" data-pin-key="0">0</button><button type="button" data-pin-key="B" aria-label="Backspace">&#9003;</button>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;">
+      <button type="button" class="btn-modal-addmore" id="btn-pin-cancel">CANCEL</button>
+      <button type="button" class="btn-modal-placeorder" id="btn-pin-ok">OK</button>
+    </div>
+  </div>
+</div>
+
+<div id="modal-report" class="modal-overlay hidden">
+  <div class="modal-window" style="width:min(460px,96vw);">
+    <button type="button" class="modal-close-btn" data-close-modal="report">✕</button>
+    <div class="receipt-paper" id="report-paper"></div>
+    <button type="button" class="btn-modal-placeorder print-hide-btn" id="btn-print-report" style="width:100%;margin-top:16px;">PRINT REPORT</button>
+  </div>
+</div>
+
+
+
+<div id="modal-edit-services" class="modal-overlay hidden">
+  <div class="modal-window edit-window">
+    <button type="button" class="modal-close-btn" data-close-modal="edit-services">✕</button>
+    <h3 style="font-family:'Manrope',sans-serif;font-size:22px;margin:0 0 14px;">EDIT PRICES</h3>
+    <div class="edit-tabs">
+      <button type="button" class="edit-tab active" data-edit-tab="services">Services</button>
+      <button type="button" class="edit-tab" data-edit-tab="addons">Add-ons</button>
+    </div>
+    <form id="edit-services-form">
+      <div id="edit-pane-services"></div>
+      <div id="edit-pane-addons" style="display:none;"></div>
+      <button type="submit" class="btn-modal-placeorder" style="width:100%;margin-top:18px;">Save Changes</button>
+    </form>
+  </div>
+</div>
+
+<script src="app.js"></script>
+<script src="screens.js"></script>
+
+</body>
+</html>

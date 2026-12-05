@@ -1,0 +1,1828 @@
+/* ===== LABADA LINK · Easy screens =====
+   Everything is scoped to body.easy. */
+body:not(.easy) .ez-only {
+  display: none !important;
+}
+.ez-cards,
+.ez-strip {
+  display: none;
+}
+
+/* ---------- control bar (text size + on/off) ---------- */
+#ez-bar {
+  position: fixed;
+  left: 8px;
+  bottom: 8px;
+  z-index: 90;
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+
+#ez-bar .ez-help {
+  border: 2px solid #0b4f9c;
+  background: #fff;
+  color: #0b4f9c;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  min-height: 0 !important;
+  padding: 0;
+  font:
+    800 24px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(10, 60, 120, 0.25);
+}
+#ez-help {
+  position: fixed;
+  inset: 0;
+  z-index: 4000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  background: rgba(15, 36, 56, 0.55);
+}
+#ez-help.open {
+  display: flex;
+}
+#ez-help .ez-help-card {
+  background: #fff;
+  border-radius: 26px;
+  width: min(580px, 100%);
+  max-height: 100%;
+  overflow-y: auto;
+  box-shadow: 0 22px 60px rgba(8, 30, 60, 0.45);
+  font-family: 'Manrope', sans-serif;
+  color: #12305c;
+  animation: ezpop 0.18s ease-out;
+}
+@keyframes ezpop {
+  from {
+    transform: scale(0.94);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  #ez-help .ez-help-card {
+    animation: none;
+  }
+}
+#ez-help .ez-help-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 18px 26px;
+  background: linear-gradient(135deg, #52aee6, #0b4f9c);
+  color: #fff;
+}
+#ez-help .ez-help-ico {
+  flex: none;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fff;
+  color: #0b4f9c;
+  display: grid;
+  place-items: center;
+  font:
+    800 28px 'Manrope',
+    sans-serif;
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.2);
+}
+#ez-help h3 {
+  margin: 0;
+  font-size: 26px;
+  font-weight: 800;
+  letter-spacing: 0.2px;
+}
+#ez-help .ez-help-body {
+  padding: 18px 26px 24px;
+}
+#ez-help ol {
+  list-style: none;
+  counter-reset: ezs;
+  margin: 0 0 18px;
+  padding: 0;
+}
+#ez-help li {
+  counter-increment: ezs;
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+  background: #f2f8ff;
+  border: 1.5px solid #d6e8f8;
+  border-radius: 16px;
+  padding: 12px 14px;
+  margin-bottom: 10px;
+  font-size: 19px;
+  line-height: 1.4;
+  font-weight: 600;
+}
+#ez-help li::before {
+  content: counter(ezs);
+  flex: none;
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #0b4f9c;
+  color: #fff;
+  display: grid;
+  place-items: center;
+  font:
+    800 17px 'Manrope',
+    sans-serif;
+  margin-top: 1px;
+}
+#ez-help .ez-help-ok {
+  width: 100%;
+  min-height: 58px;
+  border: 0;
+  border-radius: 29px;
+  background: linear-gradient(180deg, #52aee6, #0b5fb0);
+  color: #fff;
+  font:
+    800 20px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+  box-shadow: 0 6px 16px rgba(11, 79, 156, 0.35);
+}
+
+/* ---------- text size ---------- */
+body.easy main,
+body.easy .modal-window,
+body.easy .type-screen {
+  zoom: var(--ez-s, 1);
+}
+
+/* ---------- big touch targets everywhere ---------- */
+body.easy button,
+body.easy select {
+  min-height: 48px;
+}
+body.easy .modal-window button {
+  min-height: 54px;
+  font-size: 16px;
+}
+/* round ✕ / ← buttons: the 54 px pop-up button rule above must not stretch them into ovals */
+body.easy .modal-window > .modal-close-btn,
+body.easy .modal-window > .modal-back-btn {
+  width: 44px !important;
+  height: 44px !important;
+  min-width: 0;
+  min-height: 0 !important;
+  padding: 0;
+  flex: none;
+  aspect-ratio: 1 / 1;
+  border-radius: 50%;
+}
+body.easy .modal-window > .modal-close-btn {
+  font-size: 0;
+}
+/* small confirm dialogs: keep the title clear of the ← button */
+body.easy #modal-confirm-delete .modal-window > h3,
+body.easy #modal-confirm-status .modal-window > h3,
+body.easy #modal-confirm-pay .modal-window > h3,
+body.easy #modal-confirm-logout .modal-window > h3,
+body.easy #modal-confirm-bulk-delete .modal-window > h3,
+body.easy #modal-pin .modal-window > h3 {
+  margin-top: 32px !important;
+}
+/* PIN pop-up: title sits on the same row as the ← button, with a soft highlight pill */
+body.easy #modal-pin .modal-window {
+  padding-top: 18px !important;
+}
+body.easy #modal-pin .modal-window > #pin-title {
+  display: block;
+  width: fit-content;
+  max-width: calc(100% - 140px);
+  height: 44px;
+  line-height: 44px;
+  margin: 0 auto 10px !important;
+  padding: 0 24px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, #e6f1fb, #d7ecfc);
+  box-shadow: 0 3px 10px rgba(24, 119, 201, 0.15);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+body.easy #modal-pin #pin-title[style*='danger'] {
+  background: #fdeceb;
+  box-shadow: 0 3px 10px rgba(226, 75, 60, 0.15);
+}
+body.easy .nav-tab-btn,
+body.easy .btn-logout {
+  min-height: 46px;
+  font-size: 14px;
+}
+
+/* ---------- 1 · landing + 2 · sign-in ---------- */
+body.easy .btn-get-started {
+  font-size: 26px;
+  padding: 22px 60px;
+  min-height: 80px;
+}
+body.easy .login-title {
+  font-size: 56px;
+}
+body.easy .login-card input {
+  font-size: 22px;
+  min-height: 64px;
+}
+body.easy .login-card button[type='submit'],
+body.easy #login-form button.btn-login,
+body.easy #login-form .btn-primary {
+  min-height: 64px;
+  font-size: 20px;
+}
+
+/* ---------- 3 · services ---------- */
+body.easy .section-head-bar h2 {
+  font-size: 30px;
+}
+body.easy .btn-edit-services {
+  min-height: 52px;
+}
+.ez-strip {
+  gap: 10px;
+  flex-wrap: wrap;
+  margin: 6px 0 10px;
+}
+body.easy .ez-strip {
+  display: flex;
+}
+.ez-stat {
+  background: #fff;
+  border: 2px solid #b9d9f4;
+  border-radius: 22px;
+  padding: 7px 16px;
+  font:
+    700 15px 'Manrope',
+    sans-serif;
+  color: #0b4f9c;
+}
+.ez-stat b {
+  font-size: 18px;
+}
+.ez-stat.warn {
+  border-color: #e8a13a;
+  background: #fff4e0;
+  color: #9a5b00;
+}
+.ez-stat.bad {
+  border-color: #e24b3c;
+  background: #fdeceb;
+  color: #b3261e;
+}
+body.easy #services-grid-container .service-card {
+  justify-content: flex-start;
+  min-height: 0;
+}
+body.easy #services-grid-container .service-card-icon {
+  order: 1;
+  flex: 0 0 auto;
+  margin: 10px 0 2px;
+}
+body.easy #services-grid-container .service-card-icon svg {
+  width: 54px !important;
+  height: 54px !important;
+}
+body.easy .ez-desc {
+  order: 2;
+  padding: 0 10px;
+  text-align: center;
+  color: #4b5f7d;
+  font:
+    600 15px 'Inter',
+    sans-serif;
+  line-height: 1.2;
+}
+body.easy .ez-steps {
+  order: 3;
+  display: flex;
+  gap: 8px;
+  justify-content: center;
+  margin: 6px 0 4px;
+}
+body.easy #services-grid-container .service-card-title {
+  order: 4;
+}
+body.easy #services-grid-container .service-card-price {
+  order: 5;
+  margin-top: auto;
+  align-self: stretch;
+}
+.ez-step {
+  font:
+    800 13px 'Manrope',
+    sans-serif;
+  padding: 3px 12px;
+  border-radius: 14px;
+  border: 2px solid #c7d5e6;
+  color: #8da0b8;
+  background: #fff;
+}
+.ez-step.on {
+  background: #0b4f9c;
+  border-color: #0b4f9c;
+  color: #fff;
+}
+body.easy #services-grid-container .service-card small {
+  display: none;
+}
+
+/* ---------- 4 · order pop-up ---------- */
+body.easy .sec-input {
+  font-size: 20px;
+  min-height: 50px;
+}
+body.easy .dial-btn {
+  width: 64px;
+  height: 64px;
+  font-size: 34px;
+}
+body.easy .kg-input-box {
+  font-size: 40px;
+  height: 64px;
+}
+.ez-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 10px;
+}
+.ez-chip {
+  border: 2px solid #52aee6;
+  background: #fff;
+  color: #0b4f9c;
+  border-radius: 26px;
+  padding: 0 16px;
+  min-height: 44px !important;
+  font:
+    800 16px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+}
+.ez-chip[aria-pressed='true'] {
+  background: #0b4f9c;
+  color: #fff;
+  border-color: #0b4f9c;
+}
+.ez-chips.center {
+  justify-content: center;
+}
+body.easy .addon-row button,
+body.easy .addons-list button {
+  min-width: 52px;
+  min-height: 52px;
+  font-size: 24px;
+}
+.ez-foot {
+  position: sticky;
+  bottom: -28px;
+  background: #fff;
+  padding: 8px 0 28px;
+  margin: 8px 0 -28px;
+  box-shadow: 0 -10px 14px -10px rgba(10, 60, 120, 0.25);
+  z-index: 3;
+}
+body.easy .calc-summary-box {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin: 0 0 8px;
+  padding: 6px 14px;
+}
+body.easy .calc-summary-box .calc-summary-row {
+  border: 0 !important;
+  padding: 0 !important;
+  margin: 0 !important;
+  gap: 10px;
+}
+body.easy .calc-summary-row:nth-child(2),
+body.easy .calc-summary-row:nth-child(3) {
+  display: none;
+}
+body.easy .calc-summary-row.total-bold {
+  font-size: 24px;
+}
+body.easy .btn-modal-placeorder,
+body.easy .btn-modal-addmore {
+  min-height: 56px;
+  font-size: 17px;
+}
+
+/* ---------- 5 · payment ---------- */
+body.easy #checkout-subtotal-display {
+  font-size: 64px !important;
+}
+body.easy #btn-pay-on-claim,
+body.easy #btn-pay-now {
+  min-height: 76px;
+  font-size: 22px !important;
+}
+
+/* ---------- 6 · receipts ---------- */
+body.easy #modal-emp-receipt button,
+body.easy #modal-cust-receipt button {
+  min-height: 56px;
+  font-size: 17px;
+}
+body.easy #modal-cust-receipt .modal-window {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+  gap: 20px;
+  align-items: stretch;
+  width: min(900px, 96vw);
+}
+body.easy #modal-cust-receipt .receipt-paper {
+  grid-column: 1;
+  margin: 0;
+}
+body.easy #modal-cust-receipt .ez-rc-side {
+  grid-column: 2;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: 16px;
+  padding: 56px 0 8px;
+}
+body.easy #modal-cust-receipt .ez-rc-side button {
+  position: static !important;
+  transform: none !important;
+  top: auto !important;
+  left: auto !important;
+  right: auto !important;
+  box-shadow: none;
+  width: 100% !important;
+  height: 76px !important;
+  min-height: 76px;
+  margin: 0 !important;
+  flex: 0 0 auto;
+  border-radius: 38px !important;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  font:
+    800 20px 'Manrope',
+    sans-serif;
+}
+body.easy #modal-cust-receipt .ez-rc-side #btn-receipt-next,
+body.easy #modal-cust-receipt .ez-rc-side #btn-receipt-back {
+  height: 64px !important;
+  min-height: 64px;
+  border: 2px solid #52aee6 !important;
+  color: #0b4f9c;
+  font-size: 18px;
+}
+body.easy #modal-cust-receipt #btn-receipt-next::after {
+  content: 'NEXT: BAG TAGS';
+}
+body.easy #modal-cust-receipt #btn-receipt-back::after {
+  content: 'BACK TO CHECKOUT';
+}
+body.easy #modal-emp-receipt .carousel-btn {
+  min-height: 56px;
+  padding: 0 22px;
+}
+
+/* ---------- cards (orders / completed / deleted) ---------- */
+body.easy #view-orders .data-table-card,
+body.easy #view-completed .data-table-card,
+body.easy #view-deleted .data-table-card {
+  display: none;
+}
+body.easy .ez-cards {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 12px;
+  margin: 4px 0 8px;
+}
+.ez-card {
+  background: #fff;
+  border: 2px solid #cfe3f5;
+  border-left: 10px solid var(--c, #52aee6);
+  border-radius: 18px;
+  padding: 12px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  box-shadow: 0 3px 10px rgba(10, 60, 120, 0.08);
+}
+.ez-card.stale {
+  background: #fff4e0;
+  border-color: #e8a13a;
+  border-left-color: #e8a13a;
+}
+.ez-card.hit {
+  outline: 4px solid #2ea3f8;
+}
+.ez-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+}
+.ez-name {
+  font:
+    800 20px 'Manrope',
+    sans-serif;
+  color: #12305c;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.ez-name input {
+  width: 24px;
+  height: 24px;
+}
+.ez-no {
+  font:
+    700 17px 'JetBrains Mono',
+    monospace;
+  color: #4b5f7d;
+}
+.ez-sub {
+  font:
+    600 15px 'Inter',
+    sans-serif;
+  color: #4b5f7d;
+}
+.ez-total {
+  font:
+    800 24px 'Manrope',
+    sans-serif;
+  color: #0b4f9c;
+}
+.ez-pill {
+  border: 0;
+  border-radius: 22px;
+  padding: 0 18px;
+  min-height: 44px;
+  font:
+    800 15px 'Manrope',
+    sans-serif;
+  color: #fff;
+  cursor: pointer;
+}
+.ez-pill.paid {
+  background: #3fae7a;
+}
+.ez-pill.unpaid {
+  background: #e24b3c;
+}
+.ez-status {
+  align-self: center;
+  font:
+    800 15px 'Manrope',
+    sans-serif;
+  padding: 6px 14px;
+  border-radius: 16px;
+  color: #fff;
+  background: var(--c, #52aee6);
+}
+.ez-act {
+  display: flex;
+  gap: 8px;
+  align-items: center;
+}
+.ez-next {
+  flex: 1;
+  border: 0;
+  border-radius: 26px;
+  min-height: 58px;
+  font:
+    800 18px 'Manrope',
+    sans-serif;
+  color: #fff;
+  background: linear-gradient(180deg, #52aee6, #0b5fb0);
+  cursor: pointer;
+}
+.ez-next.ok {
+  background: linear-gradient(180deg, #4cc590, #2a9566);
+}
+.ez-link {
+  border: 2px solid #52aee6;
+  background: #fff;
+  color: #0b4f9c;
+  border-radius: 22px;
+  min-height: 48px;
+  padding: 0 16px;
+  font:
+    800 15px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+}
+.ez-link.danger {
+  border-color: #e24b3c;
+  color: #c0392b;
+}
+.ez-warn {
+  font:
+    800 14px 'Manrope',
+    sans-serif;
+  color: #b45309;
+}
+.ez-empty {
+  grid-column: 1 / -1;
+  text-align: center;
+  padding: 30px;
+  font:
+    700 20px 'Manrope',
+    sans-serif;
+  color: #4b5f7d;
+}
+body.easy .status-chips button,
+body.easy .pager button {
+  min-height: 50px;
+  font-size: 16px;
+}
+body.easy .table-search input {
+  min-height: 52px;
+  font-size: 17px;
+}
+body.easy .tools-bar button,
+body.easy .tool-btn {
+  min-height: 52px;
+  font-size: 15px;
+}
+
+/* undo toast */
+#ez-toast {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 22px;
+  z-index: 5000;
+  background: #12305c;
+  color: #fff;
+  border-radius: 34px;
+  padding: 8px 10px 8px 24px;
+  display: none;
+  gap: 16px;
+  align-items: center;
+  font:
+    700 18px 'Manrope',
+    sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+}
+#ez-toast button {
+  border: 0;
+  background: #52aee6;
+  color: #fff;
+  border-radius: 26px;
+  min-height: 48px;
+  padding: 0 22px;
+  font:
+    800 17px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+}
+
+/* ---------- 9 · scan pop-up ---------- */
+body.easy #scan-actions button {
+  min-height: 68px;
+  font-size: 20px;
+}
+body.easy #scan-title {
+  font-size: 40px;
+}
+
+/* ---------- report summary ---------- */
+.ez-sum {
+  border: 2px solid #0b4f9c;
+  border-radius: 10px;
+  padding: 8px 10px;
+  margin: 8px 0;
+}
+.ez-sum .rp-row {
+  font-weight: 800;
+}
+
+/* ---------- delete reason chips ---------- */
+#ez-reasons .ez-chip {
+  min-height: 50px;
+}
+
+/* ---------- 13 · edit prices ---------- */
+.ez-pm {
+  border: 2px solid #52aee6;
+  background: #fff;
+  color: #0b4f9c;
+  border-radius: 50%;
+  width: 46px;
+  height: 46px;
+  min-height: 46px !important;
+  font:
+    800 28px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+  padding: 0;
+  line-height: 1;
+  flex: 0 0 auto;
+}
+body.easy .edit-price {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 0;
+}
+body.easy .edit-price i {
+  display: none;
+}
+body.easy .edit-price input {
+  font-size: 22px;
+  min-height: 46px;
+  width: 62px;
+  padding: 0;
+  text-align: center;
+  -moz-appearance: textfield;
+}
+body.easy .edit-price input::-webkit-outer-spin-button,
+body.easy .edit-price input::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+body:not(.easy) .ez-pm {
+  display: none;
+}
+
+/* ---------- 14 · staff ---------- */
+body.easy #view-staff input {
+  min-height: 56px;
+  font-size: 20px;
+}
+body.easy #view-staff button {
+  min-height: 54px;
+  font-size: 16px;
+}
+body.easy #view-staff td,
+body.easy #view-staff th {
+  font-size: 16px;
+}
+
+/* ---------- 14 · weighing scale card (order pop-up) ---------- */
+.ez-off {
+  display: none !important;
+}
+.ez-scale {
+  border: 2px solid #bcd9f2;
+  background: #f2f8ff;
+  border-radius: 18px;
+  padding: 12px 14px;
+  margin: 10px 0;
+  font-family: 'Manrope', sans-serif;
+  color: #12305c;
+}
+.ez-scale-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.ez-scale-top b {
+  font-size: 13px;
+  letter-spacing: 1px;
+  color: #4b5f7d;
+}
+.ez-scale-state {
+  border-radius: 20px;
+  padding: 5px 14px;
+  font:
+    800 14px 'Manrope',
+    sans-serif;
+  background: #e3e9f1;
+  color: #4b5f7d;
+}
+.ez-scale[data-s='weighing'] .ez-scale-state {
+  background: #fdebc8;
+  color: #8a5a00;
+}
+.ez-scale[data-s='stable'] .ez-scale-state {
+  background: #cdf0dc;
+  color: #14663f;
+}
+.ez-scale[data-s='over'] .ez-scale-state {
+  background: #fad4cf;
+  color: #a02a1d;
+}
+.ez-scale-read {
+  text-align: center;
+  font:
+    800 56px/1.1 'JetBrains Mono',
+    'Manrope',
+    monospace;
+  font-variant-numeric: tabular-nums;
+  margin: 4px 0 8px;
+}
+.ez-scale-read small {
+  font:
+    800 22px 'Manrope',
+    sans-serif;
+  color: #4b5f7d;
+  margin-left: 6px;
+}
+.ez-scale[data-s='stable'] .ez-scale-read {
+  color: #14663f;
+}
+.ez-scale-btns {
+  display: flex;
+  gap: 10px;
+}
+.ez-scale-btns button {
+  flex: 1;
+  min-height: 54px;
+  border-radius: 28px;
+  font:
+    800 17px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+  border: 2px solid #52aee6;
+  background: #fff;
+  color: #0b4f9c;
+}
+.ez-scale-btns .ez-scale-use {
+  flex: 2;
+  border: 0;
+  color: #fff;
+  background: linear-gradient(180deg, #52aee6, #0b5fb0);
+}
+.ez-scale-btns .ez-scale-use:disabled {
+  background: #c9d6e6;
+  color: #fff;
+  cursor: not-allowed;
+}
+.ez-sim {
+  margin-top: 8px;
+  font:
+    600 14px 'Manrope',
+    sans-serif;
+  color: #4b5f7d;
+}
+.ez-sim summary {
+  cursor: pointer;
+  padding: 6px 0;
+}
+.ez-sim div {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+.ez-sim button {
+  min-height: 44px !important;
+  border-radius: 22px;
+  border: 1.5px dashed #8aa;
+  background: #fff;
+  color: #12305c;
+  font:
+    700 14px 'Manrope',
+    sans-serif;
+  padding: 0 14px;
+  cursor: pointer;
+}
+
+/* ---------- 15 · "Who is working?" sign-in (shown only when the owner has added staff) ---------- */
+/* order cards: who took / last changed the order */
+.ez-who-line {
+  font-size: 14px !important;
+  color: #4b86b8 !important;
+  font-weight: 700 !important;
+}
+#ez-who {
+  position: fixed;
+  inset: 0;
+  z-index: 70;
+  display: none;
+  overflow-y: auto;
+  font-family: 'Manrope', sans-serif;
+  color: #12305c;
+  background: linear-gradient(160deg, #f4faff 0%, #d9eafa 55%, #c4def5 100%);
+}
+#ez-who.open {
+  display: flex;
+}
+#ez-who .ez-who-bg {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  background: radial-gradient(circle at 12% 18%, rgba(82, 174, 230, 0.28) 0, transparent 34%),
+    radial-gradient(circle at 90% 80%, rgba(11, 79, 156, 0.2) 0, transparent 38%),
+    radial-gradient(circle at 78% 10%, rgba(255, 255, 255, 0.7) 0, transparent 26%);
+}
+#ez-who .ez-who-card {
+  position: relative;
+  width: 100%;
+  max-width: 940px;
+  margin: auto;
+  padding: 22px 22px 96px;
+  text-align: center;
+}
+#ez-who .ez-who-logo {
+  width: 104px !important;
+  height: 104px !important;
+  margin: 0 auto 6px;
+  filter: drop-shadow(0 6px 10px rgba(10, 60, 120, 0.25));
+}
+#ez-who .ez-who-brand {
+  font-size: 13px;
+  font-weight: 800;
+  letter-spacing: 4px;
+  color: #4b86b8;
+}
+#ez-who h2 {
+  margin: 8px 0 4px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+#ez-who .ez-who-sub {
+  margin: 0 0 22px;
+  font-size: 17px;
+  font-weight: 600;
+  color: #4b5f7d;
+}
+#ez-who .ez-who-grid {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 16px;
+}
+#ez-who .ez-who-btn {
+  width: 214px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+  padding: 20px 12px 16px;
+  border: 2px solid rgba(82, 174, 230, 0.45);
+  border-radius: 26px;
+  background: rgba(255, 255, 255, 0.92);
+  cursor: pointer;
+  font-family: 'Manrope', sans-serif;
+  color: #12305c;
+  box-shadow: 0 8px 22px rgba(10, 60, 120, 0.14);
+  transition:
+    transform 0.12s,
+    box-shadow 0.12s,
+    border-color 0.12s;
+}
+#ez-who .ez-who-btn:hover {
+  border-color: #52aee6;
+  box-shadow: 0 12px 28px rgba(10, 60, 120, 0.22);
+}
+#ez-who .ez-who-btn:active {
+  transform: scale(0.96);
+}
+#ez-who .ez-who-ico {
+  width: 78px;
+  height: 78px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  font:
+    800 36px 'Manrope',
+    sans-serif;
+  box-shadow:
+    0 6px 14px rgba(0, 0, 0, 0.2),
+    inset 0 0 0 3px rgba(255, 255, 255, 0.35);
+}
+#ez-who .ez-who-name {
+  font-size: 22px;
+  font-weight: 800;
+  max-width: 100%;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+#ez-who .ez-who-tap {
+  font-size: 13px;
+  font-weight: 700;
+  color: #0b4f9c;
+  background: #e6f2fc;
+  border-radius: 14px;
+  padding: 4px 14px;
+}
+#ez-who .ez-who-note {
+  display: inline-block;
+  margin-top: 26px;
+  padding: 8px 20px;
+  border-radius: 22px;
+  background: rgba(255, 255, 255, 0.7);
+  font-size: 15px;
+  font-weight: 600;
+  color: #4b5f7d;
+}
+#ez-who .ez-who-cancel {
+  display: block;
+  margin: 18px auto 0;
+  min-height: 54px;
+  padding: 0 34px;
+  border-radius: 28px;
+  border: 2px solid #52aee6;
+  background: #fff;
+  color: #0b4f9c;
+  font:
+    800 18px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+}
+@media (prefers-reduced-motion: reduce) {
+  #ez-who .ez-who-btn {
+    transition: none;
+  }
+}
+body:has(#ez-who.open) .ez-who-chip {
+  display: none !important;
+}
+#ez-bar .ez-who-chip {
+  position: fixed;
+  left: 238px;
+  top: 12px;
+  z-index: 90;
+  border: 2px solid #0b4f9c;
+  background: #fff;
+  color: #0b4f9c;
+  border-radius: 20px;
+  height: 40px;
+  min-height: 0 !important;
+  padding: 0 14px;
+  max-width: 150px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font:
+    800 14px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(10, 60, 120, 0.25);
+}
+
+/* ---------- printing: receipts must print exactly like the original (no zoom, no side buttons) ---------- */
+@media print {
+  body.easy .modal-window,
+  body.easy .type-screen {
+    zoom: 1 !important;
+  }
+  body.easy #modal-cust-receipt .modal-window {
+    display: block !important;
+    width: 100% !important;
+    max-width: 320px !important;
+  }
+  body.easy #modal-cust-receipt .ez-rc-side,
+  #ez-bar,
+  #ez-toast,
+  #ez-help,
+  #ez-who {
+    display: none !important;
+  }
+  body.easy #modal-cust-receipt .receipt-paper {
+    width: auto !important;
+    margin: 0 !important;
+  }
+}
+
+/* ---------- 13 · edit prices: one price list at a time ---------- */
+body.easy .edit-tabs .edit-tab {
+  display: none;
+}
+body.easy .edit-tabs {
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+}
+.ez-hint {
+  color: #4b5f7d;
+  font:
+    600 15px 'Inter',
+    sans-serif;
+  margin: 0 0 8px;
+}
+body.easy .edit-head {
+  display: none;
+}
+body.easy #edit-pane-services .edit-row {
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 4px;
+}
+body.easy #edit-pane-addons .edit-row.two {
+  grid-template-columns: 1fr auto;
+  gap: 12px;
+  align-items: center;
+  padding: 8px 4px;
+}
+body.easy .edit-row b {
+  font-size: 22px;
+}
+body.easy .edit-row small {
+  font-size: 14px;
+}
+body.easy #edit-services-form[data-ezcol='0'] #edit-pane-services .edit-row > :nth-child(n + 3),
+body.easy #edit-services-form[data-ezcol='1'] #edit-pane-services .edit-row > :nth-child(2),
+body.easy #edit-services-form[data-ezcol='1'] #edit-pane-services .edit-row > :nth-child(4),
+body.easy #edit-services-form[data-ezcol='2'] #edit-pane-services .edit-row > :nth-child(2),
+body.easy #edit-services-form[data-ezcol='2'] #edit-pane-services .edit-row > :nth-child(3) {
+  display: none;
+}
+.ez-pm {
+  width: 56px !important;
+  height: 56px !important;
+  min-height: 56px !important;
+  font-size: 32px !important;
+}
+body.easy .edit-price {
+  gap: 10px;
+  border: 0;
+  background: none;
+}
+body.easy .edit-price input {
+  font-size: 30px;
+  font-weight: 800;
+  min-height: 56px;
+  width: 96px;
+}
+
+/* ---------- improvements: duplicate-name hint, repeat customers, batch bar, undo, sync badge, printer, tour ---------- */
+.ez-dup {
+  border: 2px solid #e8a13a;
+  background: #fff4e0;
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  font-family: 'Manrope', sans-serif;
+  color: #12305c;
+}
+.ez-dup b {
+  font-size: 16px;
+  display: block;
+}
+.ez-dup small {
+  display: block;
+  font:
+    600 14px 'Inter',
+    sans-serif;
+  color: #7a5200;
+  margin-top: 2px;
+}
+.ez-dup .ez-r2 {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-top: 8px;
+}
+.ez-dup button {
+  min-height: 46px !important;
+  border-radius: 23px;
+  border: 2px solid #c78a1f;
+  background: #fff;
+  color: #7a5200;
+  font:
+    800 14px 'Manrope',
+    sans-serif;
+  padding: 0 16px;
+  cursor: pointer;
+}
+.ez-sug {
+  border: 2px solid #bcd9f2;
+  border-radius: 16px;
+  background: #fff;
+  margin-top: 10px;
+  overflow: hidden;
+  box-shadow: 0 6px 16px rgba(10, 60, 120, 0.12);
+}
+.ez-sug button {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  text-align: left;
+  border: 0;
+  border-bottom: 1px solid #e1edf8;
+  background: #fff;
+  min-height: 58px !important;
+  padding: 6px 14px;
+  cursor: pointer;
+  font-family: 'Manrope', sans-serif;
+  color: #12305c;
+  border-radius: 0;
+}
+.ez-sug button:last-child {
+  border-bottom: 0;
+}
+.ez-sug button:active {
+  background: #e6f2fc;
+}
+.ez-sug b {
+  font-size: 17px;
+  display: block;
+}
+.ez-sug small {
+  font:
+    600 13px 'Inter',
+    sans-serif;
+  color: #4b5f7d;
+  display: block;
+}
+.ez-sug i {
+  font:
+    800 12px 'Manrope',
+    sans-serif;
+  font-style: normal;
+  color: #0b4f9c;
+  background: #e6f2fc;
+  border-radius: 14px;
+  padding: 4px 10px;
+  white-space: nowrap;
+}
+.ez-last {
+  border: 2px solid #bcd9f2;
+  background: #f2f8ff;
+  border-radius: 16px;
+  padding: 10px 12px;
+  margin-top: 10px;
+  font-family: 'Manrope', sans-serif;
+  color: #12305c;
+}
+.ez-last small {
+  display: block;
+  font:
+    600 14px 'Inter',
+    sans-serif;
+  color: #4b5f7d;
+  margin-top: 2px;
+}
+.ez-last button {
+  margin-top: 8px;
+  width: 100%;
+  min-height: 50px !important;
+  border-radius: 25px;
+  border: 0;
+  background: linear-gradient(180deg, #52aee6, #0b5fb0);
+  color: #fff;
+  font:
+    800 15px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+}
+.ez-undo-q {
+  font:
+    700 15px 'Manrope',
+    sans-serif;
+  color: #12305c;
+  flex: 1 1 100%;
+}
+.ez-undo-q small {
+  display: block;
+  font:
+    600 13px 'Inter',
+    sans-serif;
+  color: #4b5f7d;
+}
+.ez-act:has(.ez-undo-q) {
+  flex-wrap: wrap;
+}
+#ez-batch {
+  position: fixed;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 14px;
+  z-index: 60;
+  display: none;
+  gap: 10px;
+  align-items: center;
+  background: #12305c;
+  color: #fff;
+  border-radius: 34px;
+  padding: 8px 10px 8px 22px;
+  font:
+    800 17px 'Manrope',
+    sans-serif;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35);
+  white-space: nowrap;
+}
+#ez-batch.open {
+  display: flex;
+}
+#ez-batch button {
+  border: 0;
+  background: #52aee6;
+  color: #fff;
+  border-radius: 26px;
+  min-height: 48px;
+  padding: 0 20px;
+  font:
+    800 15px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+}
+#ez-batch button.ez-bclear {
+  background: transparent;
+  border: 2px solid #fff;
+}
+body.ez-batching main {
+  padding-bottom: 110px;
+}
+body.easy .sync-dot {
+  right: 76px;
+  bottom: 12px;
+  height: 46px;
+  display: flex;
+  align-items: center;
+  font-size: 15px;
+  padding: 0 16px;
+  opacity: 1;
+  box-shadow: 0 3px 10px rgba(10, 60, 120, 0.2);
+}
+body.easy .sync-dot.busy {
+  border-color: #e8a13a;
+  color: #8a5a00;
+}
+body.easy .sync-dot.off {
+  background: #fff4e0;
+  border-color: #e8a13a;
+  color: #8a5a00;
+}
+body.easy .sync-dot.off::before {
+  background: #e8a13a;
+}
+#ez-printer {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  background: rgba(15, 36, 56, 0.55);
+  font-family: 'Manrope', sans-serif;
+}
+#ez-printer.open {
+  display: flex;
+}
+#ez-printer .ez-pr-card {
+  background: #fff;
+  border-radius: 24px;
+  padding: 22px 26px;
+  width: 460px;
+  max-width: 92vw;
+  text-align: center;
+  box-shadow: 0 24px 50px rgba(15, 36, 56, 0.35);
+  color: #12305c;
+}
+#ez-printer .ez-pr-ico {
+  font-size: 46px;
+  line-height: 1;
+}
+#ez-printer h3 {
+  margin: 6px 0 4px;
+  font-size: 24px;
+}
+#ez-printer p {
+  margin: 0 0 14px;
+  font:
+    600 15px/1.5 'Inter',
+    sans-serif;
+  color: #4b5f7d;
+}
+#ez-printer .ez-pr-btns {
+  display: flex;
+  gap: 10px;
+}
+#ez-printer .ez-pr-btns button {
+  flex: 1;
+  min-height: 58px;
+  border-radius: 29px;
+  font:
+    800 16px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+  border: 2px solid #52aee6;
+  background: #fff;
+  color: #0b4f9c;
+}
+#ez-printer .ez-pr-btns .ez-pr-retry {
+  border: 0;
+  color: #fff;
+  background: linear-gradient(180deg, #52aee6, #0b5fb0);
+}
+#ez-printer .ez-pr-link {
+  margin-top: 10px;
+  border: 0;
+  background: none;
+  color: #4b86b8;
+  font:
+    700 14px 'Manrope',
+    sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 40px;
+}
+#ez-tour {
+  position: fixed;
+  inset: 0;
+  z-index: 6000;
+  display: none;
+  font-family: 'Manrope', sans-serif;
+}
+#ez-tour.open {
+  display: block;
+}
+#ez-tour .ez-tour-hole {
+  position: absolute;
+  border-radius: 18px;
+  border: 3px solid #52aee6;
+  box-shadow: 0 0 0 9999px rgba(15, 36, 56, 0.6);
+  pointer-events: none;
+  transition: all 0.2s;
+}
+#ez-tour .ez-tour-card {
+  position: absolute;
+  width: 420px;
+  max-width: calc(100vw - 24px);
+  background: #fff;
+  border-radius: 22px;
+  padding: 16px 20px;
+  box-shadow: 0 24px 50px rgba(15, 36, 56, 0.4);
+  color: #12305c;
+}
+#ez-tour .ez-tour-step {
+  display: inline-block;
+  font:
+    800 12px 'Manrope',
+    sans-serif;
+  color: #0b4f9c;
+  background: #e6f2fc;
+  border-radius: 14px;
+  padding: 4px 12px;
+}
+#ez-tour h3 {
+  margin: 8px 0 4px;
+  font-size: 22px;
+}
+#ez-tour p {
+  margin: 0 0 12px;
+  font:
+    600 15px/1.5 'Inter',
+    sans-serif;
+  color: #4b5f7d;
+}
+#ez-tour .ez-tour-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+#ez-tour .ez-tour-dots {
+  display: flex;
+  gap: 6px;
+}
+#ez-tour .ez-tour-dots i {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: #cfe3f5;
+}
+#ez-tour .ez-tour-dots i.on {
+  background: #1877c9;
+}
+#ez-tour .ez-tour-btns {
+  display: flex;
+  gap: 8px;
+}
+#ez-tour button {
+  min-height: 48px;
+  border-radius: 24px;
+  padding: 0 20px;
+  font:
+    800 15px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+  border: 2px solid #52aee6;
+  background: #fff;
+  color: #0b4f9c;
+}
+#ez-tour button.ez-tour-next {
+  border: 0;
+  color: #fff;
+  background: linear-gradient(180deg, #52aee6, #0b5fb0);
+}
+.ez-help-tour {
+  display: block;
+  margin: 10px auto 0;
+  border: 0;
+  background: none;
+  color: #0b4f9c;
+  font:
+    800 15px 'Manrope',
+    sans-serif;
+  text-decoration: underline;
+  cursor: pointer;
+  min-height: 44px;
+}
+body:has(#ez-who.open) .sync-dot {
+  display: none !important;
+}
+@media print {
+  #ez-printer,
+  #ez-batch,
+  #ez-tour {
+    display: none !important;
+  }
+}
+
+body.easy main {
+  padding-bottom: 72px;
+}
+/* services cards: icon in the middle, title, price bar (no description, no chips) */
+body.easy #services-grid-container .service-card-icon {
+  order: 0;
+  flex: 1;
+  margin: 0;
+}
+body.easy #services-grid-container .service-card-icon svg {
+  width: clamp(72px, 8vw, 120px) !important;
+  height: clamp(72px, 8vw, 120px) !important;
+}
+body.easy #services-grid-container .service-card-title {
+  order: 0;
+}
+body.easy #services-grid-container .service-card-price {
+  order: 0;
+  margin-top: 0;
+}
+body.easy .ez-desc,
+body.easy .ez-steps {
+  display: none;
+}
+/* services cards: bigger price bar, title lifted higher */
+body.easy #services-grid-container .service-card-title {
+  font-size: clamp(18px, 1.6vw, 26px) !important;
+  margin: 0 0 clamp(28px, 5vh, 56px) !important;
+}
+/* services cards: slightly bigger price bar, title lifted a little */
+body.easy #services-grid-container .service-card-title {
+  font-size: clamp(16px, 1.3vw, 20px) !important;
+  margin: 0 0 clamp(18px, 3vh, 22px) !important;
+}
+body.easy #services-grid-container .service-card-price {
+  font-size: clamp(18px, 1.7vw, 24px) !important;
+  padding: clamp(10px, 1vw, 10px) 0 !important;
+}
+/* ---------- weigh the laundry (after sign-in, before the services) ---------- */
+#ez-weigh {
+  position: fixed;
+  inset: 0;
+  z-index: 65;
+  display: none;
+  align-items: center;
+  justify-content: center;
+  overflow-y: auto;
+  padding: 24px;
+  font-family: 'Manrope', sans-serif;
+  color: #12305c;
+  background: linear-gradient(160deg, #f4faff 0%, #d9eafa 55%, #c4def5 100%);
+}
+#ez-weigh.open {
+  display: flex;
+}
+#ez-weigh .ez-wg-card {
+  width: min(760px, 100%);
+  margin: auto;
+  text-align: center;
+}
+#ez-weigh h2 {
+  margin: 0 0 6px;
+  font-size: 40px;
+  font-weight: 800;
+  letter-spacing: -0.5px;
+}
+#ez-weigh .ez-wg-sub {
+  margin: 0 0 22px;
+  font-size: 18px;
+  font-weight: 600;
+  color: #4b5f7d;
+}
+#ez-weigh .ez-wg-panel {
+  background: #fff;
+  border: 2px solid #bcd9f2;
+  border-radius: 28px;
+  padding: 26px 24px 22px;
+  box-shadow: 0 14px 40px rgba(10, 60, 120, 0.14);
+}
+#ez-weigh .ez-wg-state {
+  display: inline-block;
+  border-radius: 20px;
+  padding: 6px 18px;
+  font:
+    800 16px 'Manrope',
+    sans-serif;
+  background: #e3e9f1;
+  color: #4b5f7d;
+}
+#ez-weigh[data-s='weighing'] .ez-wg-state {
+  background: #fdebc8;
+  color: #8a5a00;
+}
+#ez-weigh[data-s='stable'] .ez-wg-state {
+  background: #cdf0dc;
+  color: #14663f;
+}
+#ez-weigh[data-s='over'] .ez-wg-state {
+  background: #fad4cf;
+  color: #a02a1d;
+}
+#ez-weigh[data-s='manual'] .ez-wg-state {
+  background: #dcecfb;
+  color: #0b4f9c;
+}
+#ez-weigh .ez-wg-read {
+  margin: 10px 0 14px;
+  font:
+    800 112px/1.05 'JetBrains Mono',
+    'Manrope',
+    monospace;
+  font-variant-numeric: tabular-nums;
+  color: #12305c;
+}
+#ez-weigh .ez-wg-read small {
+  font:
+    800 34px 'Manrope',
+    sans-serif;
+  color: #4b5f7d;
+  margin-left: 10px;
+}
+#ez-weigh[data-s='stable'] .ez-wg-read {
+  color: #14663f;
+}
+#ez-weigh .ez-wg-zero {
+  min-height: 52px;
+  padding: 0 34px;
+  border-radius: 26px;
+  border: 2px solid #52aee6;
+  background: #fff;
+  color: #0b4f9c;
+  font:
+    800 17px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+}
+#ez-weigh .ez-sim {
+  margin-top: 12px;
+  text-align: left;
+}
+#ez-weigh .ez-wg-hand {
+  display: none;
+}
+#ez-weigh.is-manual .ez-wg-hand {
+  display: block;
+}
+#ez-weigh.is-manual .ez-wg-auto {
+  display: none;
+}
+#ez-weigh .ez-wg-step {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 16px;
+  margin: 18px 0 16px;
+}
+#ez-weigh .ez-wg-step button {
+  width: 72px;
+  height: 72px;
+  min-height: 0 !important;
+  border-radius: 50%;
+  border: 2px solid #bcd9f2;
+  background: #fff;
+  color: #0b4f9c;
+  font:
+    800 34px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+}
+#ez-weigh .ez-wg-input {
+  width: 260px;
+  height: 84px;
+  border: 2px solid #0b4f9c;
+  border-radius: 20px;
+  text-align: center;
+  font:
+    800 52px 'JetBrains Mono',
+    monospace;
+  color: #12305c;
+}
+#ez-weigh .ez-wg-unit {
+  font:
+    800 30px 'Manrope',
+    sans-serif;
+  color: #4b5f7d;
+}
+#ez-weigh .ez-wg-chips {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+#ez-weigh .ez-wg-chips button {
+  min-height: 52px;
+  padding: 0 24px;
+  border-radius: 26px;
+  border: 2px solid #52aee6;
+  background: #fff;
+  color: #0b4f9c;
+  font:
+    800 18px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+}
+#ez-weigh .ez-wg-btns {
+  display: flex;
+  gap: 16px;
+  margin-top: 22px;
+}
+#ez-weigh .ez-wg-btns button {
+  flex: 1;
+  min-height: 76px;
+  border-radius: 38px;
+  font:
+    800 22px 'Manrope',
+    sans-serif;
+  cursor: pointer;
+}
+#ez-weigh .ez-wg-manual {
+  border: 2px solid #52aee6;
+  background: #fff;
+  color: #0b4f9c;
+}
+#ez-weigh .ez-wg-go {
+  border: 0;
+  color: #fff;
+  background: linear-gradient(180deg, #52aee6, #0b5fb0);
+  box-shadow: 0 8px 20px rgba(11, 95, 176, 0.3);
+}
+#ez-weigh .ez-wg-go:disabled {
+  background: #c9d6e6;
+  box-shadow: none;
+  cursor: not-allowed;
+}
+@media print {
+  #ez-weigh {
+    display: none !important;
+  }
+}
+/* weigh step lives inside the Services tab (not a full-screen overlay) */
+#ez-weigh {
+  position: static;
+  inset: auto;
+  z-index: auto;
+  overflow: visible;
+  padding: 8px 0 24px;
+  background: none;
+}
+#ez-weigh h2 { font-size: 32px; }
+#ez-weigh .ez-wg-read { font-size: 88px; }
+/* while weighing: hide the 5 services; Proceed shows them */
+#view-services:has(#ez-weigh.open) #services-grid-container,
+#view-services:has(#ez-weigh.open) .ez-strip {
+  display: none !important;
+}
+
+/* hide: "Put the customer's laundry...", "Place laundry...", "Test scale" */
+#ez-weigh .ez-wg-sub { display: none; }
+#ez-weigh[data-s='empty'] .ez-wg-state { display: none; }
+#ez-weigh .ez-sim { display: none; }
+body.easy #modal-yesno .modal-window { padding-top: 18px !important; }
+body.easy #modal-yesno #yesno-title { height: 44px; line-height: 44px; margin: 0 0 14px !important; }
+/* "?" help button: only on the Services tab */
+#ez-bar .ez-help { display: none; }
+body:has(#view-services.active) #ez-bar .ez-help { display: inline-block; }
+
+/* ...and not on the sign-in or "Who is working?" screens */
+body:has(#screen-login:not(.hidden)) #ez-bar .ez-help,
+body:has(#ez-who.open) #ez-bar .ez-help { display: none; }
+.ez-wg-back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0;
+  min-height: 44px;
+  padding: 0 20px 0 14px;
+  border: 0;
+  border-radius: 22px;
+  background: linear-gradient(180deg, #52aee6, #0b5fb0);
+  color: #fff;
+  font: 800 15px 'Manrope', sans-serif;
+  cursor: pointer;
+  box-shadow: 0 3px 10px rgba(11, 95, 176, 0.3);
+}
+.ez-wg-back svg {
+  stroke: #fff;
+}
