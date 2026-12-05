@@ -80,7 +80,7 @@
       'Deleted orders',
       [
         'Deleted orders stay here, with the reason they were deleted.',
-        'Tap RESTORE to bring an order back to Orders.',
+        'A deleted order cannot be brought back.',
       ],
     ],
     'view-staff': [
@@ -585,27 +585,7 @@
       '<div class="ez-sub">' +
       (o.deletedAt ? 'Removed ' + esc(when(o.deletedAt)) : 'Removed') +
       (o.deleteReason ? ' · Reason: ' + esc(o.deleteReason) : '') +
-      '</div>' +
-      '<div class="ez-act"><button type="button" class="ez-next ok" data-restore>RESTORE ORDER</button></div>';
-    el.querySelector('[data-restore]').onclick = () => {
-      const i = deletedOrders.findIndex((x) => x.id === o.id);
-      if (i < 0) return;
-      const back = deletedOrders.splice(i, 1)[0];
-      delete back.deleteReason;
-      delete back.deletedAt;
-      orders.unshift(back);
-      saveStored('ll_orders', orders);
-      saveStored('ll_deleted', deletedOrders);
-      renderOrdersTables();
-      toast(o.customer + ': restored', () => {
-        const j = orders.findIndex((x) => x.id === o.id);
-        if (j < 0) return;
-        deletedOrders.unshift(orders.splice(j, 1)[0]);
-        saveStored('ll_orders', orders);
-        saveStored('ll_deleted', deletedOrders);
-        renderOrdersTables();
-      });
-    };
+      '</div>';
     return el;
   }
   function ezCards() {
@@ -761,7 +741,7 @@
       const d = document.getElementById('confirm-delete-detail');
       d.textContent = d.textContent.replace(
         "can't be restored",
-        'can be restored from the Deleted tab',
+        "can't be restored",
       );
     }
   };
@@ -978,6 +958,7 @@
       $('.ez-wg-manual').textContent = manual ? 'Use the scale' : 'Input manually';
       const wv = manual ? readManual() : s.stable ? s.kg : 0;
       $('.ez-wg-go').disabled = !(wv >= 1 && wv <= Scale.MAX);
+      el.classList.toggle('wg-ready', !$('.ez-wg-go').disabled);
     }
     function build() {
       if (el) return;
@@ -1015,7 +996,10 @@
       back.className = 'ez-wg-back';
       back.innerHTML =
         '<svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 12H5M11 6l-6 6 6 6"/></svg><span>Weigh again</span>';
-      back.onclick = () => open();
+      back.onclick = () => {
+        open();
+        if (window.ezTour) window.ezTour(); // the guide shows once, for a first-time user
+      };
       window.ezBackBtn = back;
       const _st = document.getElementById('ez-strip-services');
       if (_st) _st.appendChild(back);
@@ -1170,7 +1154,6 @@
       chip.classList.remove('ez-off');
       if (typeof scanToast === 'function') scanToast('Welcome, ' + v.name);
       ezWeigh.open();
-      window.ezTour && ezTour(v.id);
     }
     function render(list, opts) {
       if (!list.length) {
@@ -1178,7 +1161,6 @@
         chip.classList.add('ez-off');
         close();
               ezWeigh.open();
-        window.ezTour && ezTour('device');
         return;
       } // no staff accounts yet: the app opens as before
       const grid = gate.querySelector('.ez-who-grid');
@@ -1321,6 +1303,7 @@
       );
     };
     window.ezWhoName = () => (ezStaff ? ezStaff.name : '');
+    window.ezWhoId = () => (ezStaff ? ezStaff.id : 'device');
     window.ezRebase = rebase;
   })();
 
@@ -1782,7 +1765,8 @@
       el.classList.add('open');
       show();
     };
-    window.ezTour = (id) => {
+    window.ezTour = () => {
+      const id = (window.ezWhoId && window.ezWhoId()) || 'device';
       const k = 'll_ez_tour_' + id;
       if (LS.get(k, '')) return;
       LS.set(k, '1');

@@ -2,7 +2,7 @@
 // Lets the staff app open even when the internet is down.
 // Change VERSION whenever you want every device to throw away its old cache.
 const VERSION = 'labada-v3';
-const SHELL = ['./', 'app.css', 'screens.css', 'app.js', 'screens.js', 'logo.png', 'vendor/qrcode.min.js', 'vendor/html2canvas.min.js'];
+const SHELL = ['./', 'app.css', 'screens.css', 'app.js', 'screens.js', 'logo.png', 'qrcode.min.js', 'html2canvas.min.js'];
 
 self.addEventListener('install', e => {
   e.waitUntil(

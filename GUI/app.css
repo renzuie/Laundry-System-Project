@@ -2615,6 +2615,42 @@ th .row-check {
 #checkout-subtotal-display {
   font-size: 46px !important;
 }
+#checkout-order-summary-lines .co-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 6px 0;
+  border-bottom: 1px dashed var(--border);
+  text-align: left;
+}
+#checkout-order-summary-lines .co-row:last-child {
+  border-bottom: 0;
+}
+#checkout-order-summary-lines .co-del {
+  flex: 0 0 auto;
+  width: 40px;
+  height: 40px;
+  min-height: 0 !important;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: var(--danger-soft);
+  color: var(--danger);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+#checkout-order-summary-lines .co-del svg {
+  width: 20px;
+  height: 20px;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 2;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
 #checkout-order-summary-lines {
   font-size: 15px !important;
   line-height: 1.6;

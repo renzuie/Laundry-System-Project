@@ -1006,7 +1006,7 @@ function openPaymentModal() {
   const lines = cart
     .map(
       (it, idx) => `
-    <div>NO. ${idx + 1} | ${it.name} (${it.weight ? it.weight + (it.piece ? ' pc · ' : 'kg · ') : ''}${it.loads} load) - ${peso(it.price)}</div>
+    <div class="co-row"><span>NO. ${idx + 1} | ${it.name} (${it.weight ? it.weight + (it.piece ? ' pc · ' : 'kg · ') : ''}${it.loads} load) - ${peso(it.price)}</span><button type="button" class="co-del" data-idx="${idx}" aria-label="Remove this service"><svg viewBox="0 0 24 24"><path d="M4 7h16M10 11v6M14 11v6M6 7l1 13h10l1-13M9 7V4h6v3"/></svg></button></div>
   `,
     )
     .join('');
@@ -1014,6 +1014,24 @@ function openPaymentModal() {
 
   openModal('modal-payment');
 }
+
+// Remove one service from the checkout list (for when the wrong service was tapped)
+document.getElementById('checkout-order-summary-lines').onclick = async (e) => {
+  const b = e.target.closest('.co-del');
+  if (!b) return;
+  const it = cart[+b.dataset.idx];
+  if (!it) return;
+  if (!(await askYesNo('Remove this service?', it.name + ' - ' + peso(it.price)))) return;
+  cart.splice(+b.dataset.idx, 1);
+  window.cameFromPlaceOrder = false; // so the back arrow won't remove another item
+  if (!cart.length) {
+    closeModal('modal-payment'); // nothing left: back to the services page
+    renderServicesGrid();
+    return;
+  }
+  renderServicesGrid();
+  openPaymentModal(); // redraws the list, numbering and subtotal
+};
 
 document.getElementById('btn-pay-on-claim').onclick = () => {
   proceedPayment(false);

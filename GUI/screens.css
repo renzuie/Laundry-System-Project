@@ -631,6 +631,74 @@ body.easy .ez-cards {
     sans-serif;
   color: #b45309;
 }
+/* ---------- Completed tab: card layout + look (only #ez-cards-completed) ---------- */
+body.easy :is(#ez-cards-completed, #ez-cards-orders) {
+  gap: 16px;
+}
+body.easy :is(#ez-cards-completed, #ez-cards-orders) .ez-card {
+  gap: 10px;
+  padding: 16px 18px 14px;
+  border: 1.5px solid #d6e6f6;
+  border-left: 8px solid var(--c, #52aee6);
+  border-radius: 22px;
+  box-shadow: 0 6px 18px rgba(10, 60, 120, 0.1);
+}
+body.easy :is(#ez-cards-completed, #ez-cards-orders) .ez-card:not(.stale) {
+  background: linear-gradient(180deg, #ffffff 0%, #f6faff 100%);
+}
+body.easy :is(#ez-cards-completed, #ez-cards-orders) .ez-card.stale {
+  border-color: #e8a13a;
+  border-left-color: #e8a13a;
+}
+/* 1 · name + order number */
+body.easy :is(#ez-cards-completed, #ez-cards-orders) .ez-card > .ez-row:first-child {
+  order: 1;
+  padding-bottom: 10px;
+  border-bottom: 1.5px solid #e3eef9;
+}
+body.easy :is(#ez-cards-completed, #ez-cards-orders) .ez-no {
+  background: #e8f2fc;
+  border-radius: 10px;
+  padding: 4px 10px;
+  font-size: 15px;
+  color: #0b4f9c;
+}
+/* 2 · amount + paid */
+body.easy :is(#ez-cards-completed, #ez-cards-orders) .ez-card > .ez-row:has(.ez-total) {
+  order: 2;
+}
+body.easy :is(#ez-cards-completed, #ez-cards-orders) .ez-total {
+  font-size: 28px;
+}
+/* 3 · services + date (lighter, smaller) */
+body.easy :is(#ez-cards-completed, #ez-cards-orders) .ez-card > .ez-sub {
+  order: 3;
+  font-size: 14px;
+  line-height: 1.45;
+  color: #5b6f8c;
+}
+body.easy :is(#ez-cards-completed, #ez-cards-orders) .ez-card > .ez-who-line {
+  order: 4;
+}
+body.easy :is(#ez-cards-completed, #ez-cards-orders) .ez-card > .ez-warn {
+  order: 5;
+}
+/* 4 · status + next step */
+body.easy :is(#ez-cards-completed, #ez-cards-orders) .ez-card > .ez-act:has(.ez-status) {
+  order: 6;
+  padding-top: 10px;
+  border-top: 1.5px dashed #d6e6f6;
+}
+/* 5 · receipt button */
+body.easy :is(#ez-cards-completed, #ez-cards-orders) .ez-card > .ez-act:has([data-qr-order]),
+body.easy :is(#ez-cards-completed, #ez-cards-orders) .ez-card > .ez-act:has(.ez-undo-q) {
+  flex-wrap: wrap;
+  order: 7;
+}
+body.easy :is(#ez-cards-completed, #ez-cards-orders) .ez-card > .ez-act:has([data-qr-order]) .ez-link {
+  flex: 1;
+  min-height: 44px;
+}
 .ez-empty {
   grid-column: 1 / -1;
   text-align: center;
@@ -1806,8 +1874,12 @@ body.easy #modal-yesno #yesno-title { height: 44px; line-height: 44px; margin: 0
 body:has(#view-services.active) #ez-bar .ez-help { display: inline-block; }
 
 /* ...and not on the sign-in or "Who is working?" screens */
+body:has(#screen-splash:not(.hidden)) #ez-bar .ez-help,
 body:has(#screen-login:not(.hidden)) #ez-bar .ez-help,
 body:has(#ez-who.open) #ez-bar .ez-help { display: none; }
+
+/* weighing screen: "?" only appears once the weight is 1 kg or more (Proceed is enabled) */
+body:has(#ez-weigh.open:not(.wg-ready)) #ez-bar .ez-help { display: none; }
 .ez-wg-back {
   display: inline-flex;
   align-items: center;
